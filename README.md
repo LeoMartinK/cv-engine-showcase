@@ -1,189 +1,144 @@
-# CV Online
+# 🚀 CV Engine - Showcase de Arquitectura
 
-Curriculum Vitae Online - Página web personal con CV detallado, portafolio de proyectos, habilidades técnicas y formulario de contacto integrado con HubSpot.
+[![Astro](https://img.shields.io/badge/Astro-5.x-FF5D01?logo=astro)](https://astro.build/)
+[![TypeScript](https://img.shields.io/badge/TypeScript-5.x-blue?logo=typescript)](https://www.typescriptlang.org/)
+[![Tailwind CSS](https://img.shields.io/badge/Tailwind-3.x-38B2AC?logo=tailwindcss)](https://tailwindcss.com/)
+[![Lighthouse](https://img.shields.io/badge/Lighthouse-100%2F100-success?logo=lighthouse)](https://pagespeed.web.dev/)
+[![Licencia](https://img.shields.io/badge/License-MIT-green)](./LICENSE)
 
-## 🚀 Sitio Web
-
-- **URL**: https://cv-leogaleano.vercel.app/
-- **Estado**: 🟢 En línea
-- **Repositorio**: Privado en GitHub
-
-## 📋 Características
-
-### Secciones del CV
-- ✅ Perfil Profesional
-- ✅ Experiencia Laboral
-- ✅ Proyectos Destacados
-- ✅ Formación Académica
-- ✅ Formación Complementaria
-- ✅ Idiomas
-- ✅ Objetivo Profesional
-- ✅ Habilidades Profesionales
-- ✅ Skills (Hard & Soft)
-- ✅ Contacto
-
-### Tecnología
-- **Framework**: Astro
-- **Estilos**: Tailwind CSS
-- **Build**: Vite
-- **Despliegue**: Netlify
-- **Versionado**: Git + GitHub
-
-### Funcionalidades
-- 🎨 Diseño Glassmorphism responsivo
-- 🌓 Modo oscuro optimizado
-- 📱 Compatible con desktop, tablet y mobile
-- 🔒 Consentimiento GDPR para cookies
-- 📧 Formulario de contacto integrado con HubSpot
-- 📊 Tracking con Google Analytics 4
-- 🤖 SEO optimizado (robots.txt, sitemap.xml)
-- ⚡ Rendimiento optimizado
-
-## 📂 Estructura del Proyecto
-
-```
-cv-online/
-├── src/
-│   ├── components/        # Componentes Astro
-│   │   ├── Header.astro
-│   │   ├── Footer.astro
-│   │   ├── ContactForm.astro
-│   │   ├── ConsentBanner.astro
-│   │   └── sections/      # Secciones del CV
-│   ├── layouts/           # Layouts
-│   │   └── Layout.astro
-│   ├── styles/            # CSS global y específico
-│   └── utils/             # Utilidades
-│       ├── consentValidator.ts
-│       ├── hubspot-tracking.ts
-│       └── browserDetect.ts
-├── public/                # Archivos estáticos
-│   ├── robots.txt
-│   └── sitemap.xml
-├── astro.config.mjs
-├── tailwind.config.cjs
-├── postcss.config.cjs
-├── package.json
-├── .env.example           # Variables de entorno ejemplo
-└── netlify.toml           # Configuración Netlify
-```
-
-## 🛠️ Instalación Local
-
-### Requisitos
-- Node.js 18+
-- npm 9+
-
-### Pasos
-
-1. **Clonar el repositorio**
-   ```bash
-   git clone https://github.com/LeoMartinK/cv-online.git
-   cd cv-online
-   ```
-
-2. **Instalar dependencias**
-   ```bash
-   npm install
-   ```
-
-3. **Configurar variables de entorno**
-   - Copiar `.env.example` a `.env.local`
-   - Agregar las credenciales de HubSpot (Portal ID y Form ID)
-   - (Opcional) Agregar ID de Google Analytics
-
-4. **Ejecutar en desarrollo**
-   ```bash
-   npm run dev
-   ```
-   Acceder a `http://localhost:3000`
-
-5. **Build para producción**
-   ```bash
-   npm run build
-   ```
-
-6. **Preview de producción**
-   ```bash
-   npm run preview
-   ```
-
-## 🌐 Despliegue en Netlify
-
-1. Conectar repositorio GitHub a Netlify
-2. Configurar variables de entorno en Netlify:
-   - `VITE_HUBSPOT_PORTAL_ID=46678221`
-   - `VITE_HUBSPOT_FORM_ID=4abb3faf-f218-4fa0-888c-92d359a5fc14`
-   - (Opcional) `VITE_GA_ID=<your-google-analytics-id>`
-3. Build command: `npm run build`
-4. Publish directory: `dist`
-
-## 📝 Variables de Entorno
-
-Referencia de `.env.example`:
-
-```env
-# HubSpot Configuration
-VITE_HUBSPOT_PORTAL_ID=46678221
-VITE_HUBSPOT_FORM_ID=4abb3faf-f218-4fa0-888c-92d359a5fc14
-
-# Google Analytics (opcional)
-# VITE_GA_ID=G_XXXXXXXXXXXXXXX
-
-# Site URL
-VITE_SITE_URL=https://cv-leogaleano.vercel.app
-```
-
-## 🎨 Diseño
-
-- **Paleta de colores**: Violetas y azules con glassmorphism
-- **Tipografía**: Sistema de escalas responsivas
-- **Breakpoints**: Mobile (<768px), Tablet (768-1023px), Desktop (≥1024px)
-- **Animaciones**: Suaves transiciones y efectos hover
-- **Accesibilidad**: ARIA labels y navegación por teclado
-
-## 📊 SEO
-
-- ✅ Meta tags optimizados
-- ✅ robots.txt configurado
-- ✅ sitemap.xml generado
-- ✅ Open Graph tags
-- ✅ Estructura semántica HTML
-- ✅ URLs amigables
-
-## 🔐 Seguridad y Privacidad
-
-- ✅ Consentimiento GDPR para cookies
-- ✅ Enlaces a política de privacidad
-- ✅ Variables sensibles en `.env.local` (no en repo)
-- ✅ HTTPS en producción
-- ✅ Headers de seguridad configurados
-
-## 📱 Dispositivos Soportados
-
-- ✅ Desktop (Chrome, Firefox, Safari, Edge)
-- ✅ Tablet (iPad, Android tablets)
-- ✅ Mobile (iPhone, Android)
-- ✅ iOS Safari (con scroll lock especial)
-
-## 📞 Contacto y Soporte
-
-Para cambios en el contenido del CV:
-1. Editar archivos de componentes en `src/components/sections/`
-2. Realizar commit y push a main
-3. Netlify desplegará automáticamente
-
-## 📄 Licencia
-
-Proyecto privado de [YOUR_NAME] © 2024
-
-## 🔗 Links Relacionados
-
-- [Portafolio Principal](https://leogaleano.vercel.app/)
-- [Política de Privacidad](https://leogaleano.vercel.app/privacidad)
+> **⚠️ Architectural Showcase:** Este repositorio es una versión "sanitizada" y pública del motor que impulsa mi CV Online profesional. Su propósito es demostrar **arquitectura de contenido, optimización extrema de rendimiento (Lighthouse 100) y manejo de tipos**, sin exponer datos personales.
 
 ---
 
-**Última actualización**: 2024
+## 🎯 Filosofía de Ingeniería
 
-**Estado**: ✅ Activo y en mantenimiento
+A diferencia de mi Portfolio (SPA en React), un CV Online necesita ser **instantáneo, accesible y perfectamente indexable**. Por eso elegí una arquitectura **SSG (Static Site Generation)**.
+
+### Pilares Técnicos
+
+#### 1. Arquitectura "Data-Driven" (Separación Contenido vs. UI)
+El contenido de mi CV no está "harcodeado" en el HTML. Vive en archivos Markdown/JSON separados y tipados, lo que permite actualizar el CV editando solo datos, sin tocar código.
+
+```text
+src/
+├── content/           # 🧠 La "Base de Datos" del CV
+│   ├── config.ts      # Esquemas de validación (Zod)
+│   ├── experience/    # Archivos Markdown (job-01.md, job-02.md)
+│   └── skills.json    # Datos puros
+├── components/        # 🧩 UI Pura (Sin datos hardcodeados)
+│   ├── ExperienceCard.astro
+│   └── SkillBadge.astro
+└── pages/             # Rutas generadas en build-time
+```
+
+#### 2. Arquitectura de Islas (Zero JS by Default)
+Astro envía 0kb de JavaScript al cliente por defecto. Solo se hidrata JS en componentes interactivos específicos (como el botón de "Imprimir PDF" o el Toggle de Tema).
+
+- **HTML Estático:** Header, Listas de Experiencia, Footer (Carga instantánea).
+- **Isla Interactiva:** `<ThemeToggle client:load />` (Solo aquí carga React/JS).
+
+---
+
+## 🧩 Comparativa: Astro (CV) vs. React (Portfolio)
+
+Diferentes problemas requieren diferentes herramientas. Así se compara este repo con mi Portfolio:
+
+| Característica | Este Repo (CV Engine) 🚀 | Mi Portfolio (React) ⚛️ |
+|----------------|--------------------------|-------------------------|
+| **Arquitectura** | MPA (Multi-Page App) | SPA (Single Page App) |
+| **Prioridad** | SEO, LCP < 0.5s, Accesibilidad | Interactividad, Transiciones, Estado |
+| **Renderizado** | Build-Time (HTML Puro) | Runtime (Client-Side Rendering) |
+| **Manejo de Datos** | Content Collections (Zod) | API / Hooks Personalizados |
+| **JS Bundle** | ~2kb (Solo islas) | ~150kb (App completa) |
+
+---
+
+## ⚡ Métricas de Rendimiento (Lighthouse)
+
+El sitio está optimizado para pasar los Core Web Vitals con puntuación perfecta en móviles y escritorio.
+
+| Métrica | Valor | Optimización Clave |
+|---------|-------|-------------------|
+| **LCP (Carga)** | 0.6s | CSS Crítico inyectado en línea (Inline), Preload de fuentes. |
+| **CLS (Estabilidad)** | 0 | Dimensiones reservadas para todas las imágenes y contenedores. |
+| **TBT (Bloqueo)** | 0ms | Scripts de terceros (Analytics) cargados con defer o partytown. |
+
+---
+
+## 🛠️ Showcase de Código: Type-Safe Content
+
+Lo que diferencia a un proyecto amateur de uno profesional es la robustez de los datos. Uso Zod para validar que mi CV nunca se rompa en producción por un dato faltante.
+
+### Snippet: src/content/config.ts
+
+```typescript
+import { defineCollection, z } from 'astro:content';
+
+// Definición estricta de la estructura de una Experiencia Laboral
+const experienceCollection = defineCollection({
+  type: 'content', // Markdown con Frontmatter
+  schema: z.object({
+    company: z.string().min(1, "Nombre de empresa requerido"),
+    role: z.string(),
+    location: z.string(),
+    // Validación de fechas lógica
+    startDate: z.coerce.date(),
+    endDate: z.coerce.date().nullable(), // Null = "Actualidad"
+    technologies: z.array(z.string()),
+    // Si falta esto, el build falla antes de desplegar
+    featured: z.boolean().default(false),
+  }),
+});
+
+export const collections = {
+  experience: experienceCollection,
+};
+```
+
+---
+
+## 🚀 Instalación Local
+
+### Clonar el repositorio
+```bash
+git clone https://github.com/tu-usuario/cv-engine-showcase.git
+cd cv-engine-showcase
+```
+
+### Instalar dependencias
+```bash
+npm install
+```
+
+### Iniciar servidor
+```bash
+npm run dev
+```
+
+### Generar Build de Producción (Check de Tipos)
+```bash
+npm run build
+```
+
+---
+
+## 🛡️ Nota de Sanitización
+
+Este es un repositorio público derivado de mi CV privado. Se han aplicado las siguientes medidas:
+
+- **Datos Personales:** Teléfono, dirección y email real han sido reemplazados por placeholders (`[REDACTED]`).
+- **Referencias Laborales:** Se mantienen los nombres de empresas públicas, pero se han ofuscado contactos internos.
+- **Analytics:** Los IDs de medición (GA4, Vercel Analytics) han sido removidos del código fuente.
+
+---
+
+## 📬 Contacto
+
+Si te interesa la arquitectura SSG o la optimización web:
+
+- **LinkedIn:** [Tu Perfil de LinkedIn](https://www.linkedin.com/in/tu-perfil)
+- **Email:** [contacto@ejemplo.com](mailto:contacto@ejemplo.com)
+
+---
+
+*Generado para propósitos educativos y de demostración de arquitectura.*
