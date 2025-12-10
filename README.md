@@ -136,8 +136,8 @@ Este es un repositorio público derivado de mi CV privado. Se han aplicado las s
 
 Si te interesa la arquitectura SSG o la optimización web:
 
-- **LinkedIn:** [Tu Perfil de LinkedIn](https://www.linkedin.com/in/tu-perfil)
-- **Email:** [contacto@ejemplo.com](mailto:contacto@ejemplo.com)
+- **LinkedIn:** [Tu Perfil de LinkedIn](https://www.linkedin.com/in/leonardogaleano)
+- **Email:** [leogaleano.pro@gmail.com](mailto:leogaleano.pro@gmail.com)
 
 ---
 
