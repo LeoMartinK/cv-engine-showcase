@@ -1,0 +1,119 @@
+---
+// Footer.astro
+const currentYear = new Date().getFullYear();
+
+const lastUpdate = new Date().toLocaleDateString('es-AR', { 
+  year: 'numeric', 
+  month: 'long' 
+});
+
+// Capitalizar la primera letra
+const formattedUpdate = lastUpdate.charAt(0).toUpperCase() + lastUpdate.slice(1);
+---
+
+<footer class="bg-bg-secondary border-t border-violet-700/30 py-12 mt-20 relative overflow-hidden">
+  
+  <div class="absolute top-0 left-1/2 -translate-x-1/2 w-full h-1 bg-gradient-to-r from-transparent via-blue-400/50 to-transparent opacity-50"></div>
+
+  <div class="max-w-6xl mx-auto px-4 relative z-10">
+    <div class="grid md:grid-cols-3 gap-8 mb-12">
+      
+      <div class="space-y-4">
+        <h4 class="text-2xl font-bold bg-gradient-to-r from-[#5706f3] to-[#24c1fb] bg-clip-text text-transparent inline-block">
+          LEO CV
+        </h4>
+        <p class="text-muted text-base max-w-xs leading-relaxed">
+          Potenciando negocios a través de la gestión administrativa y estrategias digitales efectivas.
+        </p>
+        
+        <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-green-500/10 border border-green-500/20">
+          <span class="relative flex h-2 w-2">
+            <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-green-400 opacity-75"></span>
+            <span class="relative inline-flex rounded-full h-2 w-2 bg-green-500"></span>
+          </span>
+          <span class="text-xs font-medium text-green-400">
+            Datos actualizados: {formattedUpdate}
+          </span>
+        </div>
+      </div>
+
+      <div>
+        <h5 class="font-bold text-white mb-4">Enlaces Rápidos</h5>
+        <ul class="space-y-3 text-base text-muted">
+          <li>
+            <a href="/Leonardo_Galeano_CV.pdf" 
+               id="cv-download-footer"
+               download="Leonardo_Galeano_CV.pdf"
+               class="inline-flex items-center gap-2 bg-gradient-to-r from-[#5706f3] to-[#24c1fb] text-white font-bold py-2 px-5 rounded-full shadow-lg hover:shadow-[0_0_15px_rgba(36,193,251,0.4)] transform hover:-translate-y-0.5 transition-all duration-300"
+               target="_blank" rel="noopener noreferrer">
+               <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"></path></svg>
+               Descargar CV (PDF)
+            </a>
+          </li>
+          <li>
+            <a href="https://leogaleano.vercel.app/" target="_blank" rel="noopener noreferrer" class="hover:text-blue-400 transition-colors flex items-center gap-2 group">
+              <span>Portfolio Profesional</span>
+              <span class="text-xs text-blue-400 opacity-0 group-hover:opacity-100 transition-opacity">↗</span>
+            </a>
+          </li>
+          <li>
+            <a href="https://linkedin.com/in/leogaleano" target="_blank" rel="noopener noreferrer" class="hover:text-blue-400 transition-colors">
+              LinkedIn
+            </a>
+          </li>
+          <li>
+            <a href="https://github.com/leomartink" target="_blank" rel="noopener noreferrer" class="hover:text-blue-400 transition-colors">
+              GitHub
+            </a>
+          </li>
+        </ul>
+      </div>
+
+      <div>
+        <h5 class="font-bold text-white mb-4">Legal</h5>
+        <ul class="space-y-2 text-base text-muted">
+          <li>
+            <a href="https://leogaleano.vercel.app/privacy-policy" target="_blank" rel="noopener noreferrer" class="hover:text-blue-400 transition-colors">
+              Política de Privacidad
+            </a>
+          </li>
+          </ul>
+      </div>
+
+    </div>
+
+    <div class="border-t border-violet-700/30 pt-8 text-center">
+      <p class="text-blue-200 mb-2 font-medium">Gracias por llegar hasta aquí ✨</p>
+      
+      <p class="text-muted text-xs opacity-60">
+        &copy; {currentYear} [YOUR_NAME] — Diseñado y desarrollado desde Misiones, Argentina.
+      </p>
+    </div>
+    
+  </div>
+</footer>
+
+<script>
+  // Eliminamos el 'lang="ts"' y el casting 'as any' para máxima compatibilidad 
+  // en caso de que Vite no esté pre-procesando TS en scripts inline.
+  const downloadBtn = document.getElementById('cv-download-footer');
+
+  if (downloadBtn) {
+    downloadBtn.addEventListener('click', () => {
+      // Acceso seguro a window con type assertion implícito o JS vanilla
+      const w = window;
+
+      // @ts-ignore - Ignoramos error de TS explícitamente si el editor se queja
+      if (typeof w.gtag === 'function') {
+        // @ts-ignore
+        w.gtag('event', 'descarga_real_pdf', {
+          event_category: 'Interaccion',
+          event_label: 'Footer_Download_Button',
+          file_name: 'Leonardo_Galeano_CV.pdf',
+          transport: 'beacon' // Asegura el envío aunque se cierre la página
+        });
+        console.log('[Analytics] Evento descarga_real_pdf enviado');
+      }
+    });
+  }
+</script>

@@ -1,0 +1,239 @@
+---
+import '../styles/contact-form.css'
+---
+
+<div id="contact-form-container" class="form-wrapper">
+  
+  <form id="contact-form" class="form-grid">
+    
+    <div id="form-error-box" class="form-error-box hidden">
+      <div class="flex items-center gap-3">
+        <svg class="w-6 h-6 text-red-400 flex-shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4m0 4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+        </svg>
+        <span>Hubo un problema al enviar. Por favor, intenta nuevamente.</span>
+      </div>
+    </div>
+
+    <div class="form-grid-cols">
+      <div class="form-field">
+        <label for="email" class="form-label">Correo <span class="required-mark">*</span></label>
+        <input 
+          type="email" 
+          id="email" 
+          name="email" 
+          class="form-input" 
+          placeholder="tu@email.com" 
+          required 
+          autocomplete="email"
+        />
+        <p class="form-error hidden" id="email-error"></p>
+      </div>
+      <div class="form-field">
+        <label for="firstName" class="form-label">Nombre <span class="required-mark">*</span></label>
+        <input 
+          type="text" 
+          id="firstName" 
+          name="firstName" 
+          class="form-input" 
+          placeholder="Tu nombre" 
+          required 
+          autocomplete="given-name"
+        />
+        <p class="form-error hidden" id="firstName-error"></p>
+      </div>
+    </div>
+
+    <div class="form-grid-cols">
+      <div class="form-field">
+        <label for="lastName" class="form-label">Apellido <span class="required-mark">*</span></label>
+        <input 
+          type="text" 
+          id="lastName" 
+          name="lastName" 
+          class="form-input" 
+          placeholder="Tu apellido" 
+          required 
+          autocomplete="family-name"
+        />
+        <p class="form-error hidden" id="lastName-error"></p>
+      </div>
+      <div class="form-field">
+        <label for="phone" class="form-label">N° de Teléfono</label>
+        <input 
+          type="tel" 
+          id="phone" 
+          name="phone" 
+          class="form-input" 
+          placeholder="+54 9 11 1234-5678" 
+          autocomplete="tel"
+        />
+      </div>
+    </div>
+
+    <div class="form-field">
+      <label for="otherContact" class="form-label">Otra Forma de Contacto</label>
+      <input 
+        type="text" 
+        id="otherContact" 
+        name="otherContact" 
+        class="form-input" 
+        placeholder="LinkedIn, WhatsApp, Instagram, etc." 
+      />
+    </div>
+
+    <div class="form-field">
+      <label for="message" class="form-label">Mensaje <span class="required-mark">*</span></label>
+      <textarea 
+        id="message" 
+        name="message" 
+        class="form-input form-textarea"
+        placeholder="Cuéntame sobre tu proyecto, idea o en qué puedo ayudarte..."
+        rows="4"
+        required 
+      ></textarea>
+      <p class="form-error hidden" id="message-error"></p>
+    </div>
+
+    <button type="submit" id="submit-btn" class="form-submit">
+      <span id="btn-text">Enviar mensaje</span>
+      <span id="btn-loader" class="hidden ml-2 inline-block w-4 h-4 border-2 border-white/30 border-t-white rounded-full animate-spin"></span>
+    </button>
+
+    <p class="form-note">
+      Los campos con <span class="required-mark">*</span> son obligatorios.
+      <br />
+      <small class="text-xs opacity-60 mt-2 block">
+        Al enviar este formulario aceptas que tus datos sean procesados para responder tu consulta.
+      </small>
+    </p>
+  </form>
+
+  <div id="form-success-box" class="success-wrapper hidden">
+    <div class="success-content">
+      <div class="success-icon-container">
+        <svg class="w-16 h-16 text-green-400" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7" />
+        </svg>
+      </div>
+      
+      <h3 class="success-title">¡Mensaje Enviado!</h3>
+      <p class="success-text">
+        Gracias por escribirme. He recibido tu consulta correctamente y te responderé a la brevedad.
+      </p>
+      
+      <button type="button" id="reset-btn" class="form-reset-btn">
+        Enviar otro mensaje
+      </button>
+    </div>
+  </div>
+
+</div>
+
+<script>
+  // Importa tus utilidades de HubSpot aquí
+  import {
+    submitToHubSpot,
+    trackFormSubmission,
+    trackFormError,
+    type FormData
+  } from '../utils/hubspot-tracking'
+
+  const form = document.getElementById('contact-form') as HTMLFormElement // El formulario
+  const submitBtn = document.getElementById('submit-btn') as HTMLButtonElement // Botón de envío
+  const btnText = document.getElementById('btn-text') as HTMLElement // Texto del botón
+  const btnLoader = document.getElementById('btn-loader') as HTMLElement // Loader del botón
+  const successBox = document.getElementById('form-success-box') as HTMLDivElement // Caja de éxito
+  const errorBox = document.getElementById('form-error-box') as HTMLDivElement // Caja de error
+  const resetBtn = document.getElementById('reset-btn') as HTMLButtonElement // Botón de reinicio
+
+  // Manejo del envío
+  form.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    
+    // 1. Estado inicial de carga
+    submitBtn.disabled = true;
+    btnText.textContent = 'Procesando...'; // Texto genérico inicial
+    btnLoader.classList.remove('hidden');
+    errorBox.classList.add('hidden');
+
+    try {
+      // Capturamos el mensaje original
+      const originalMessage = (document.getElementById('message') as HTMLTextAreaElement).value;
+      let finalMessage = originalMessage;
+
+      // ---------------------------------------------------------
+      // 2. INTEGRACIÓN GEMINI (Paso intermedio)
+      // ---------------------------------------------------------
+      try {
+        btnText.textContent = '✨ LAIA está analizando...'; // Feedback visual
+        
+        const aiResponse = await fetch('/api/analyze', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ message: originalMessage })
+        });
+
+        if (aiResponse.ok) {
+          const data = await aiResponse.json();
+          // Concatenamos el análisis al final del mensaje para que llegue a HubSpot
+          finalMessage = `${originalMessage}\n\n--- [ANÁLISIS IA INTERNO] ---\n${data.analysis}`;
+        } else {
+          console.warn('El endpoint de IA respondió con error, enviando mensaje original.');
+        }
+      } catch (aiError) {
+        // Silent Fail: Si falla la IA, NO detenemos el envío del formulario
+        console.warn('Error conectando con IA, enviando mensaje original:', aiError);
+      }
+      // ---------------------------------------------------------
+
+      // 3. Preparar datos para HubSpot (usando el mensaje enriquecido o el original)
+      const formData: FormData = {
+        email: (document.getElementById('email') as HTMLInputElement).value,
+        firstName: (document.getElementById('firstName') as HTMLInputElement).value,
+        lastName: (document.getElementById('lastName') as HTMLInputElement).value,
+        phone: (document.getElementById('phone') as HTMLInputElement).value || '',
+        otherContact: (document.getElementById('otherContact') as HTMLInputElement).value || '',
+        message: finalMessage, // ¡Aquí va el mensaje modificado!
+      };
+
+      // 4. Envío real a HubSpot
+      btnText.textContent = 'Enviando...';
+      await submitToHubSpot(formData);
+      trackFormSubmission(formData);
+
+      // 5. Transición de Éxito
+      form.style.opacity = '0';
+      setTimeout(() => {
+        form.classList.add('hidden');
+        form.style.opacity = '1';
+        successBox.classList.remove('hidden');
+        successBox.style.opacity = '0';
+        requestAnimationFrame(() => successBox.style.opacity = '1');
+      }, 300);
+
+    } catch (error) {
+      console.error('Error de envío crítico:', error);
+      trackFormError(error as Error);
+      
+      // Mostrar error al usuario
+      errorBox.classList.remove('hidden');
+      
+      // Restaurar botón
+      submitBtn.disabled = false;
+      btnText.textContent = 'Reintentar envío';
+      btnLoader.classList.add('hidden');
+    }
+  });
+
+  // Manejo del botón "Volver / Enviar otro"
+  resetBtn.addEventListener('click', () => {
+    form.reset();
+    successBox.classList.add('hidden');
+    form.classList.remove('hidden');
+    
+    submitBtn.disabled = false;
+    btnText.textContent = 'Enviar mensaje';
+    btnLoader.classList.add('hidden');
+  });
+</script>

@@ -1,0 +1,142 @@
+---
+import ConsentBanner from '../components/ConsentBanner.astro';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+import "../styles/card-gradient-hover.css";
+import AnalyticsCore from '@vercel/analytics/astro';
+import SpeedInsightsCore from '@vercel/speed-insights/astro';
+
+const Analytics = AnalyticsCore as any;
+const SpeedInsights = SpeedInsightsCore as any;
+
+interface Props {
+  title: string;
+}
+
+const { title } = Astro.props;
+
+// Variables constantes
+const siteName = "[YOUR_NAME] - CV Online";
+const siteDescription = "Curriculum Vitae Interactivo y Portfolio Profesional. Gestión Administrativa, Marketing Digital y Desarrollo Web.";
+const pageTitle = `${title} | [YOUR_NAME]`;
+const GA_MEASUREMENT_ID = 'G-GKY94EY8CK';
+---
+
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content={siteDescription} />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    
+    <title>{pageTitle}</title>
+    
+    <meta property="og:site_name" content={siteName} /> <meta property="og:locale" content="es_AR" /> <meta property="og:type" content="website" />
+    <meta property="og:url" content={Astro.url} /> <meta property="og:title" content={pageTitle} /> <meta property="og:description" content={siteDescription} /> <meta property="og:image" content={new URL('/og-image.png', Astro.url)} />
+    <meta property="og:image:type" content="image/png" /> <meta property="og:image:width" content="1200" /> <meta property="og:image:height" content="630" /> <meta property="og:image:alt" content="[YOUR_NAME] - CV Online" />
+
+    <meta property="twitter:card" content="summary_large_image" />
+    <meta property="twitter:url" content={Astro.url} />
+    <meta property="twitter:title" content={pageTitle} /> <meta property="twitter:description" content={siteDescription} /> <meta property="twitter:image" content={new URL('/og-image.png', Astro.url)} />
+    
+    <script is:inline define:vars={{ GA_MEASUREMENT_ID }}>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      
+      // 1. Configuración por defecto: DENEGADO
+      gtag('consent', 'default', {
+        'ad_storage': 'denied',
+        'ad_user_data': 'denied',
+        'ad_personalization': 'denied',
+        'analytics_storage': 'denied',
+        'functionality_storage': 'granted',
+        'security_storage': 'granted'
+      });
+
+      // 2. Persistencia: Chequeo inmediato usando TU clave 'lmk_consent'
+      // Esto evita parpadeos o pérdida de datos al navegar/recargar
+      try {
+        const storedConsent = localStorage.getItem('lmk_consent');
+        if (storedConsent === 'accepted') {
+            gtag('consent', 'update', {
+                'ad_storage': 'granted',
+                'ad_user_data': 'granted',
+                'ad_personalization': 'granted',
+                'analytics_storage': 'granted'
+            });
+        }
+      } catch (e) {
+        // Ignorar errores de localStorage (ej. navegación privada estricta)
+      }
+
+      // 3. Función Puente Global (La que llamará el Banner)
+      window.updateConsentState = function(state) {
+        if (state === 'granted') {
+            gtag('consent', 'update', {
+                'ad_storage': 'granted',
+                'ad_user_data': 'granted',
+                'ad_personalization': 'granted',
+                'analytics_storage': 'granted'
+            });
+            console.log('GA4: Consentimiento actualizado a GRANTED');
+        } else {
+            gtag('consent', 'update', {
+                'ad_storage': 'denied',
+                'ad_user_data': 'denied',
+                'ad_personalization': 'denied',
+                'analytics_storage': 'denied'
+            });
+            console.log('GA4: Consentimiento actualizado a DENIED');
+        }
+      };
+    </script>
+
+    <script is:inline async src={`https://www.googletagmanager.com/gtag/js?id=${GA_MEASUREMENT_ID}`}></script>
+    
+    <script is:inline define:vars={{ GA_MEASUREMENT_ID }}>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      gtag('js', new Date());
+      gtag('config', GA_MEASUREMENT_ID);
+    </script>
+    <script type="text/javascript" id="hs-script-loader" async defer src="//js.hs-scripts.com/46678221.js"></script>
+  </head>
+  
+  <body class="bg-bg-primary text-gray-200 font-sans antialiased">
+    
+    <Analytics /> 
+    <SpeedInsights /> 
+    
+    <Header />
+    
+    <main class="relative z-0">
+      <slot />
+    </main>
+    
+    <Footer />
+    
+    <ConsentBanner /> 
+    
+  </body>
+</html>
+
+<style is:global>
+  @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap');
+  
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 60px;
+  }
+
+  body {
+    font-family: 'Inter', system-ui, sans-serif;
+    background-color: #040414; 
+  }
+
+  ::-webkit-scrollbar { width: 10px; }
+  ::-webkit-scrollbar-track { background: #020210; }
+  ::-webkit-scrollbar-thumb { background: #5706f3; border-radius: 5px; border: 2px solid #020210; }
+</style>

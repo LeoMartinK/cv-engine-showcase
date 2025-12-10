@@ -1,0 +1,165 @@
+/* NOTICE WIDGET - Anti-AdBlock CSS */
+
+:root {
+  --notice-bg-backdrop: rgba(4, 4, 20, 0.4);
+  --notice-glass: linear-gradient(180deg, rgba(255, 255, 255, 0.08), rgba(255, 255, 255, 0.04));
+  --notice-border: rgba(255, 255, 255, 0.12);
+  --notice-border-light: rgba(255, 255, 255, 0.08);
+  --text-primary: #ffffff;
+  --text-secondary: rgba(255, 255, 255, 0.9);
+  --text-muted: rgba(255, 255, 255, 0.7);
+  --accent-blue: #24c1fb;
+  --accent-purple: #5706f3;
+  --z-backdrop: 2147483645;
+  --z-widget: 2147483646;
+  --shadow-glow: 0 -10px 40px rgba(36, 193, 251, 0.1), 0 -4px 20px rgba(87, 6, 243, 0.15);
+}
+
+.notice-overlay {
+  position: fixed !important;
+  inset: 0 !important;
+  background: var(--notice-bg-backdrop) !important;
+  backdrop-filter: blur(4px) !important;
+  -webkit-backdrop-filter: blur(4px) !important;
+  opacity: 0 !important;
+  visibility: hidden !important;
+  transition: opacity 0.3s ease, visibility 0.3s ease !important;
+  z-index: var(--z-backdrop) !important;
+  pointer-events: none !important;
+}
+
+.notice-overlay.visible {
+  opacity: 1 !important;
+  visibility: visible !important;
+  pointer-events: auto !important;
+}
+
+.notice-widget {
+  position: fixed !important;
+  bottom: 24px !important;
+  left: 24px !important;
+  right: 24px !important;
+  max-width: 420px !important;
+  margin: 0 auto !important;
+  background: var(--notice-glass) !important;
+  border: 1px solid var(--notice-border) !important;
+  border-radius: 16px !important;
+  box-shadow: var(--shadow-glow) !important;
+  backdrop-filter: blur(10px) !important;
+  -webkit-backdrop-filter: blur(10px) !important;
+  opacity: 0 !important;
+  visibility: hidden !important;
+  transform: translateY(20px) !important;
+  transition: all 0.3s cubic-bezier(0.34, 1.56, 0.64, 1) !important;
+  z-index: var(--z-widget) !important;
+  display: block !important;
+  pointer-events: none !important;
+}
+
+.notice-widget.visible {
+  opacity: 1 !important;
+  visibility: visible !important;
+  transform: translateY(0) !important;
+  pointer-events: auto !important;
+}
+
+.notice-content {
+  padding: 24px !important;
+  display: flex !important;
+  flex-direction: column !important;
+  gap: 16px !important;
+  color: var(--text-primary) !important;
+}
+
+.notice-title {
+  font-size: 18px !important;
+  font-weight: 600 !important;
+  color: var(--text-primary) !important;
+  margin: 0 !important;
+  outline: none !important;
+}
+
+.notice-text {
+  font-size: 13px !important;
+  line-height: 1.6 !important;
+  color: var(--text-secondary) !important;
+  margin: 0 !important;
+}
+
+.notice-details {
+  padding: 12px !important;
+  background: rgba(255, 255, 255, 0.04) !important;
+  border-radius: 8px !important;
+  border: 1px solid var(--notice-border-light) !important;
+}
+
+.notice-category {
+  font-size: 12px !important;
+  color: var(--text-muted) !important;
+  margin: 8px 0 !important;
+}
+
+.notice-actions {
+  display: flex !important;
+  gap: 12px !important;
+  margin-top: 8px !important;
+}
+
+.notice-btn {
+  flex: 1 !important;
+  padding: 10px 16px !important;
+  font-size: 13px !important;
+  font-weight: 600 !important;
+  border: none !important;
+  border-radius: 8px !important;
+  cursor: pointer !important;
+  transition: all 0.2s ease !important;
+}
+
+.notice-btn-accept {
+  background: linear-gradient(135deg, var(--accent-blue), var(--accent-purple)) !important;
+  color: white !important;
+  box-shadow: 0 4px 15px rgba(36, 193, 251, 0.3) !important;
+}
+
+.notice-btn-accept:hover {
+  transform: translateY(-2px) !important;
+}
+
+.notice-btn-reject {
+  background: rgba(255, 255, 255, 0.08) !important;
+  color: var(--text-secondary) !important;
+  border: 1px solid var(--notice-border) !important;
+}
+
+.notice-btn-reject:hover {
+  background: rgba(255, 255, 255, 0.12) !important;
+}
+
+.notice-footer {
+  border-top: 1px solid var(--notice-border-light) !important;
+  padding-top: 12px !important;
+  text-align: center !important;
+}
+
+.notice-link {
+  font-size: 12px !important;
+  color: var(--accent-blue) !important;
+  text-decoration: none !important;
+}
+
+.notice-link:hover {
+  color: var(--accent-purple) !important;
+}
+
+@media (max-width: 640px) {
+  .notice-widget {
+    /* [MEJORA] Uso de env(safe-area-inset-bottom) para iPhones modernos */
+    bottom: max(12px, env(safe-area-inset-bottom) + 12px) !important;
+    left: 12px !important;
+    right: 12px !important;
+  }
+  .notice-content {
+    padding: 16px !important;
+  }
+}

@@ -1,0 +1,249 @@
+/* ============================================
+   FORM DARK MODE — CV Online
+   Optimized & Harmonized
+   ============================================ */
+
+:root {
+  /* Spacing System */
+  --spacing-xs: 0.5rem;
+  --spacing-md: 1rem;
+  --spacing-lg: 1.5rem;
+  --spacing-xl: 2rem;
+
+  /* Colors (Matching your Global Palette) */
+  --form-bg-glass: rgba(255, 255, 255, 0.03);
+  --form-border: rgba(87, 6, 243, 0.3);
+  --form-input-bg: rgba(4, 4, 20, 0.6);
+  --highlight-color: #24c1fb; /* Blue 400 */
+  --error-color: #f87171;
+  --success-color: #10b981;
+}
+
+/* WRAPPER PRINCIPAL */
+.form-wrapper {
+  width: 100%;
+  max-width: 100%;
+  margin: 0 auto;
+  padding: var(--spacing-md);
+  /* Usamos los mismos estilos que tus tarjetas "card-gradient" */
+  background: linear-gradient(135deg, #040434 60%, #04042c 100%);
+  border: 1px solid rgba(255, 255, 255, 0.07);
+  border-radius: 1rem;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.2);
+  position: relative;
+  overflow: hidden;
+}
+
+/* Efecto Glow en el borde (Coherencia visual) */
+.form-wrapper::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  padding: 1px;
+  background: linear-gradient(
+    135deg,
+    rgba(87, 6, 243, 0.3),
+    rgba(36, 193, 251, 0.3)
+  );
+  -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  pointer-events: none;
+}
+
+/* GRID SYSTEM */
+.form-grid {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-lg);
+  transition: opacity 0.3s ease;
+}
+
+.form-grid-cols {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--spacing-lg);
+}
+
+@media (min-width: 768px) {
+  .form-grid-cols {
+    grid-template-columns: 1fr 1fr;
+  }
+  .form-wrapper {
+    padding: var(--spacing-xl);
+  }
+}
+
+/* CAMPOS Y ETIQUETAS */
+.form-field {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.form-label {
+  color: #e3e1f5; /* Text muted */
+  font-size: 0.9rem;
+  font-weight: 500;
+}
+
+/* ASTERISCO REQUERIDO (Nuevo Estilo) */
+.required-mark {
+  color: #24c1fb; /* Azul cyan para destacar */
+  margin-left: 2px;
+  font-weight: bold;
+}
+
+/* INPUTS & TEXTAREA */
+.form-input {
+  width: 100%;
+  padding: 0.875rem 1rem;
+  border-radius: 0.5rem;
+  background: var(--form-input-bg);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  color: #ffffff;
+  font-family: inherit;
+  font-size: 1rem;
+  transition: all 0.2s ease;
+}
+
+.form-input:focus {
+  outline: none;
+  border-color: var(--highlight-color);
+  background: rgba(36, 193, 251, 0.05);
+  box-shadow: 0 0 0 4px rgba(36, 193, 251, 0.1);
+}
+
+.form-textarea {
+  resize: vertical;
+  min-height: 120px;
+}
+
+/* BOTÓN DE ENVÍO */
+.form-submit {
+  width: 100%;
+  padding: 1rem;
+  border-radius: 0.5rem;
+  font-weight: 600;
+  font-size: 1rem;
+  color: white;
+  background: linear-gradient(135deg, #5706f3 0%, #24c1fb 100%);
+  border: none;
+  cursor: pointer;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.form-submit:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 4px 15px rgba(87, 6, 243, 0.4);
+}
+
+.form-submit:disabled {
+  opacity: 0.7;
+  cursor: wait; /* CAMBIO: De 'not-allowed' a 'wait' para indicar proceso IA */
+  transform: none;
+  background: linear-gradient(
+    135deg,
+    #404040 0%,
+    #606060 100%
+  ); /* Opcional: Color neutro mientras piensa */
+}
+
+/* MENSAJES DE ERROR Y NOTAS */
+.form-error-box {
+  background: rgba(239, 68, 68, 0.1);
+  border: 1px solid rgba(239, 68, 68, 0.2);
+  color: #fca5a5;
+  padding: 1rem;
+  border-radius: 0.5rem;
+  font-size: 0.9rem;
+}
+
+.form-note {
+  font-size: 0.85rem;
+  color: rgba(255, 255, 255, 0.5);
+  text-align: center;
+  margin-top: 0.5rem;
+}
+
+/* PANTALLA DE ÉXITO (Success Wrapper) */
+.success-wrapper {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 2rem 1rem;
+  animation: fadeIn 0.5s ease;
+}
+
+.success-icon-container {
+  background: rgba(16, 185, 129, 0.1);
+  border-radius: 50%;
+  padding: 1rem;
+  margin-bottom: 1.5rem;
+  border: 1px solid rgba(16, 185, 129, 0.2);
+}
+
+.success-title {
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: white;
+  margin-bottom: 0.5rem;
+}
+
+.success-text {
+  color: #e3e1f5;
+  margin-bottom: 2rem;
+  max-width: 400px;
+}
+
+.form-reset-btn {
+  background: transparent;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  color: white;
+  padding: 0.75rem 1.5rem;
+  border-radius: 0.5rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.form-reset-btn:hover {
+  background: rgba(255, 255, 255, 0.1);
+  border-color: white;
+}
+
+/* UTILIDADES */
+.hidden {
+  display: none !important;
+}
+
+/* ... Tu código existente de fadeIn ... */
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* === AÑADIR ESTO DEBAJO === */
+
+/* Animación de rotación para el loader de LAIA */
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.animate-spin {
+  animation: spin 1s linear infinite;
+}

@@ -1,0 +1,32 @@
+---
+import Layout from '../layouts/Layout.astro';
+import Hero from '../components/sections/Hero.astro';
+import Perfil from '../components/sections/Perfil.astro';
+import Experiencia from '../components/sections/Experiencia.astro';
+import Proyectos from '../components/sections/Proyectos.astro';
+import FormacionAcademica from '../components/sections/FormacionAcademica.astro';
+import FormacionComplementaria from '../components/sections/FormacionComplementaria.astro';
+import Idiomas from '../components/sections/Idiomas.astro';
+import ObjetivoProfesional from '../components/sections/ObjetivoProfesional.astro';
+import HabilidadesProfesionales from '../components/sections/HabilidadesProfesionales.astro';
+import SkillsHardSoft from '../components/sections/SkillsHardSoft.astro';
+import Contacto from '../components/sections/Contacto.astro';
+
+// NOTA: Header y Footer se eliminan de aquí porque ya están en Layout.astro
+---
+
+<Layout title="CV Online">
+  <Hero />
+  <main>
+    <Perfil />
+    <Experiencia />
+    <Proyectos />
+    <FormacionAcademica />
+    <FormacionComplementaria />
+    <Idiomas />
+    <ObjetivoProfesional />
+    <HabilidadesProfesionales />
+    <SkillsHardSoft />
+    <Contacto />
+  </main>
+  </Layout>

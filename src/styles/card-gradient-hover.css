@@ -1,0 +1,81 @@
+/* =========================================
+   SISTEMA DE DISEÑO LEO CV - FINAL STYLES
+   ========================================= */
+
+:root {
+  --violet-500: #5706f3;
+  --blue-400: #24c1fb;
+}
+
+/* --- TARJETAS PRINCIPALES --- */
+.card-gradient {
+  /* Fondo sólido/gradiente para que el texto sea legible */
+  background: linear-gradient(135deg, #040434 60%, #04042c 100%);
+  border-radius: 16px;
+
+  /* Sombra sutil inicial */
+  box-shadow: 0 2px 10px rgba(36, 193, 251, 0.09);
+
+  /* Transiciones suavizadas */
+  transition: transform 0.2s cubic-bezier(0.33, 1.5, 0.68, 1), box-shadow 0.17s,
+    border-color 0.17s;
+
+  /* Borde base semitransparente */
+  border: 1px solid rgba(255, 255, 255, 0.07);
+
+  position: relative;
+  /* Importante: Isolation crea un nuevo contexto de apilamiento */
+  isolation: isolate;
+  overflow: visible; /* Visible para que el glow (inset -2px) se vea por fuera */
+}
+
+/* Estado Hover/Focus */
+.card-gradient:hover,
+.card-gradient:focus-within {
+  transform: translateY(-4px) scale(1.02);
+  box-shadow: 0 10px 30px rgba(36, 193, 251, 0.15),
+    0 0 18px rgba(87, 6, 243, 0.22);
+  border-color: rgba(87, 6, 243, 0.22);
+}
+
+/* --- EFECTO GLOW (CORREGIDO) --- */
+.card-gradient-glow {
+  position: relative;
+}
+
+.card-gradient-glow::before {
+  content: "";
+  position: absolute;
+  /* Se expande un poco más allá del borde para hacer el efecto halo */
+  inset: -2px;
+  border-radius: inherit;
+  background: linear-gradient(135deg, var(--violet-500), var(--blue-400));
+
+  /* AJUSTE CRÍTICO 1: Opacidad bajada de 0.38 a 0.15 */
+  opacity: 0.15;
+
+  pointer-events: none;
+
+  /* AJUSTE CRÍTICO 2: Z-index negativo para ir DETRÁS del fondo de la tarjeta */
+  z-index: -1;
+}
+
+/* --- CHIPS / TAGS --- */
+.tag-gradient {
+  display: inline-block;
+  background: rgba(36, 193, 251, 0.03);
+  border-radius: 999px;
+  padding: 0.25rem 0.7rem;
+  border: 1px solid rgba(255, 255, 255, 0.06);
+  box-shadow: none;
+  transition: transform 0.17s, box-shadow 0.18s, border-color 0.18s;
+  position: relative;
+}
+
+.tag-gradient:hover,
+.tag-gradient:focus {
+  transform: translateY(-2px) scale(1.03);
+  box-shadow: 0 6px 18px rgba(36, 193, 251, 0.13),
+    0 0 10px rgba(87, 6, 243, 0.23);
+  border-color: rgba(87, 6, 243, 0.18);
+}

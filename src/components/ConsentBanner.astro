@@ -1,0 +1,243 @@
+---
+import '../styles/consent-banner.css'
+---
+
+<div id="notice-overlay" class="notice-overlay" aria-hidden="true"></div>
+
+<div 
+  id="notice-widget" 
+  class="notice-widget" 
+  role="dialog" 
+  aria-labelledby="notice-title" 
+  aria-describedby="notice-description" 
+  aria-modal="true"
+>
+  <div class="notice-content">
+    <div class="notice-header">
+      <h3 id="notice-title" class="notice-title" tabindex="-1">
+        🍪 Configuración de Cookies
+      </h3>
+    </div>
+    <div class="notice-body">
+      <p id="notice-description" class="notice-text">
+        Usamos cookies para mejorar tu experiencia, analizar el tráfico y personalizar contenido. 
+        Puedes elegir qué tipos de cookies permitir.
+      </p>
+      <div class="notice-details">
+        <div class="notice-category">
+          <strong>Esenciales:</strong> Necesarias para el funcionamiento del sitio. (Siempre activas)
+        </div>
+        <div class="notice-category">
+          <strong>Analíticas:</strong> Google Analytics para entender cómo usas el sitio.
+        </div>
+        <div class="notice-category">
+          <strong>Marketing:</strong> HubSpot y AdSense para personalizar contenido y mejorar servicios.
+        </div>
+      </div>
+    </div>
+    <div class="notice-actions">
+      <button 
+        type="button" 
+        id="notice-accept-btn" 
+        class="notice-btn notice-btn-accept"
+        aria-label="Aceptar todas las cookies"
+      >
+        Aceptar todo
+      </button>
+      <button 
+        type="button" 
+        id="notice-reject-btn" 
+        class="notice-btn notice-btn-reject"
+        aria-label="Solo aceptar cookies esenciales"
+      >
+        Solo esenciales
+      </button>
+    </div>
+    <div class="notice-footer">
+      <a 
+        href="https://leogaleano.vercel.app/privacidad" 
+        class="notice-link" 
+        target="_blank" 
+        rel="noopener noreferrer"
+        aria-label="Abrir Política de Privacidad en nueva pestaña"
+      >
+        Política de Privacidad
+      </a>
+    </div>
+  </div>
+</div>
+
+<script>
+  import { 
+    detectiOS, 
+    iosScrollLock, 
+    applyiOSClasses, 
+    safeLocalStorage,
+    isMobileDevice 
+  } from '../utils/browserDetect'
+  import { trackConsentAcceptance } from '../utils/consentValidator'
+
+  class NoticeBannerController {
+    widget: HTMLElement | null
+    overlay: HTMLElement | null
+    acceptBtn: HTMLButtonElement | null
+    rejectBtn: HTMLButtonElement | null
+    titleElement: HTMLElement | null
+
+    constructor() {
+      this.widget = document.getElementById('notice-widget')
+      this.overlay = document.getElementById('notice-overlay')
+      this.acceptBtn = document.getElementById('notice-accept-btn') as HTMLButtonElement
+      this.rejectBtn = document.getElementById('notice-reject-btn') as HTMLButtonElement
+      this.titleElement = document.getElementById('notice-title')
+
+      if (!this.widget || !this.overlay) {
+        console.warn('[NoticeBanner] Required elements not found')
+        return
+      }
+
+      this.init()
+    }
+
+    init() {
+      const ios = detectiOS()
+      applyiOSClasses()
+      
+      // Verificamos consentimiento previo usando tu key 'lmk_consent'
+      const consent = safeLocalStorage.getItem('lmk_consent')
+      if (!consent) {
+        const delay = ios.isIOS && ios.isSafari ? 500 : 1000
+        console.log(`[NoticeBanner] Showing banner in ${delay}ms`)
+        setTimeout(() => this.showNotice(), delay)
+      }
+
+      this.setupEventListeners()
+      ;(window as any).showConsentPreferences = () => this.resetBanner()
+    }
+
+    ensureVisibility() {
+      if (!this.widget || !this.overlay) return
+
+      this.widget.style.setProperty('display', 'block', 'important')
+      this.widget.style.setProperty('visibility', 'visible', 'important')
+      
+      this.overlay.style.setProperty('display', 'block', 'important')
+      this.overlay.style.setProperty('visibility', 'visible', 'important')
+
+      if (this.widget.parentNode === null) {
+        document.body.appendChild(this.widget)
+        document.body.appendChild(this.overlay)
+      }
+    }
+
+    setupEventListeners() {
+      this.acceptBtn?.addEventListener('click', () => this.handleAcceptAll())
+      this.rejectBtn?.addEventListener('click', () => this.handleReject())
+      this.overlay?.addEventListener('click', () => this.handleBackdropClick())
+      document.addEventListener('keydown', (e) => this.handleKeydown(e))
+    }
+
+    showNotice() {
+      if (!this.widget) return
+      this.ensureVisibility()
+      
+      requestAnimationFrame(() => {
+        this.widget?.classList.add('visible')
+        this.overlay?.classList.add('visible')
+        this.widget?.style.setProperty('opacity', '1', 'important')
+        this.overlay?.style.setProperty('opacity', '1', 'important')
+      })
+
+      iosScrollLock.lock()
+      setTimeout(() => this.titleElement?.focus(), 100)
+    }
+
+    hideNotice() {
+      if (!this.widget || !this.overlay) return
+
+      this.widget.classList.remove('visible')
+      this.overlay.classList.remove('visible')
+
+      this.widget.style.removeProperty('display')
+      this.widget.style.removeProperty('visibility')
+      this.widget.style.removeProperty('opacity')
+
+      this.overlay.style.removeProperty('display')
+      this.overlay.style.removeProperty('visibility')
+      this.overlay.style.removeProperty('opacity')
+
+      iosScrollLock.unlock()
+    }
+
+    handleAcceptAll() {
+      console.log('[NoticeBanner] User accepted all')
+      
+      // 1. HubSpot
+      try {
+        ;(window as any)._hsq = (window as any)._hsq || []
+        ;(window as any)._hsq.push(['doNotTrack', { track: true }])
+        ;(window as any)._hsq.push(['setPath', window.location.pathname])
+        ;(window as any)._hsq.push(['trackPageView'])
+      } catch (error) {
+        console.warn('[NoticeBanner] HubSpot error:', error)
+      }
+
+      // 2. GA4 - Llamada al Layout (Corrección Principal)
+      try {
+        if (typeof (window as any).updateConsentState === 'function') {
+           (window as any).updateConsentState('granted');
+        }
+        window.dispatchEvent(new CustomEvent('consent_updated'));
+      } catch (error) {
+        console.warn('[NoticeBanner] GA4 error:', error)
+      }
+
+      safeLocalStorage.setItem('lmk_consent', 'accepted')
+      safeLocalStorage.setItem('lmk_consent_date', new Date().toISOString())
+      trackConsentAcceptance('accept_button')
+      
+      this.hideNotice()
+    }
+
+    handleReject() {
+      console.log('[NoticeBanner] User rejected')
+      
+      // 1. GA4 - Asegurar bloqueo en sesión actual
+      try {
+        if (typeof (window as any).updateConsentState === 'function') {
+           (window as any).updateConsentState('denied');
+        }
+      } catch (e) {}
+
+      safeLocalStorage.setItem('lmk_consent', 'denied')
+      safeLocalStorage.setItem('lmk_consent_date', new Date().toISOString())
+      trackConsentAcceptance('reject_button')
+      this.hideNotice()
+    }
+
+    handleBackdropClick() {
+      if (!isMobileDevice()) {
+        this.hideNotice()
+      }
+    }
+
+    handleKeydown(e: KeyboardEvent) {
+      if (e.key === 'Escape' && !isMobileDevice()) {
+        this.hideNotice()
+      }
+    }
+
+    resetBanner() {
+      safeLocalStorage.removeItem('lmk_consent')
+      this.showNotice()
+    }
+  }
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', () => {
+      new NoticeBannerController()
+    })
+  } else {
+    new NoticeBannerController()
+  }
+</script>
